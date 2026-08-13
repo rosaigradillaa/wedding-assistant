@@ -4,6 +4,7 @@ import os
 
 import azure.functions as func
 import mssql_python
+import mssql_python
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
 
@@ -22,6 +23,18 @@ def get_connection():
 
     return mssql_python.connect(connection_string)
 
+
+@app.route(route="debug", methods=["GET"])
+def debug(req: func.HttpRequest) -> func.HttpResponse:
+    return func.HttpResponse(
+        json.dumps({
+            "mssql_python_version": getattr(mssql_python, "__version__", "unknown"),
+            "sql_server": os.environ.get("SQL_SERVER"),
+            "sql_database": os.environ.get("SQL_DATABASE"),
+            "auth_mode": "ActiveDirectoryMSI"
+        }),
+        mimetype="application/json"
+    )
 
 @app.route(
     route="weddings/{wedding_id:int}/cost-items",
