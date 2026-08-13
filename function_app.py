@@ -17,7 +17,7 @@ def get_connection():
         f"Database={database};"
         "Encrypt=yes;"
         "TrustServerCertificate=no;"
-        "Authentication=ActiveDirectoryManagedIdentity;"
+        "Authentication=ActiveDirectoryMSI;"
     )
 
     return mssql_python.connect(connection_string)
